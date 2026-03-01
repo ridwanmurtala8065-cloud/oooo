@@ -1,0 +1,23 @@
+import TelegramBot from "node-telegram-bot-api";
+import { GasFeeEnum } from "../services/user.trade.setting.service";
+export declare const settingScreenHandler: (bot: TelegramBot, msg: TelegramBot.Message, replaceId?: number) => Promise<void>;
+export declare const presetBuyBtnHandler: (bot: TelegramBot, msg: TelegramBot.Message) => Promise<void>;
+export declare const autoBuyAmountScreenHandler: (bot: TelegramBot, msg: TelegramBot.Message, replaceId: number) => Promise<void>;
+export declare const presetBuyAmountScreenHandler: (bot: TelegramBot, msg: TelegramBot.Message, preset_index: number) => Promise<void>;
+export declare const walletViewHandler: (bot: TelegramBot, msg: TelegramBot.Message) => Promise<void>;
+export declare const generateNewWalletHandler: (bot: TelegramBot, msg: TelegramBot.Message) => Promise<void>;
+export declare const revealWalletPrivatekyHandler: (bot: TelegramBot, msg: TelegramBot.Message, nonce: number) => Promise<void>;
+export declare const switchWalletHandler: (bot: TelegramBot, msg: TelegramBot.Message, nonce: number) => Promise<void>;
+export declare const setCustomBuyPresetHandler: (bot: TelegramBot, msg: TelegramBot.Message, amount: number, reply_message_id: number) => Promise<void>;
+export declare const changeGasFeeHandler: (bot: TelegramBot, msg: TelegramBot.Message, _defaultGas?: GasFeeEnum) => Promise<void>;
+export declare const setCustomFeeScreenHandler: (bot: TelegramBot, msg: TelegramBot.Message) => Promise<void>;
+export declare const setCustomFeeHandler: (bot: TelegramBot, msg: TelegramBot.Message, amount: number, reply_message_id: number) => Promise<void>;
+export declare const changeJitoTipFeeHandler: (bot: TelegramBot, msg: TelegramBot.Message) => Promise<void>;
+export declare const setCustomJitoFeeScreenHandler: (bot: TelegramBot, msg: TelegramBot.Message) => Promise<void>;
+export declare const setCustomJitoFeeHandler: (bot: TelegramBot, msg: TelegramBot.Message, amount: number, reply_message_id: number) => Promise<void>;
+export declare const setCustomAutoBuyAmountHandler: (bot: TelegramBot, msg: TelegramBot.Message, amount: number, reply_message_id: number) => Promise<void>;
+export declare const switchBurnOptsHandler: (bot: TelegramBot, msg: TelegramBot.Message) => Promise<void>;
+export declare const switchAutoBuyOptsHandler: (bot: TelegramBot, msg: TelegramBot.Message) => Promise<void>;
+export declare const getReplyOptionsForSettings: (username: string, auto_buy: boolean, auto_buy_amount: string) => Promise<TelegramBot.InlineKeyboardMarkup>;
+export declare const pnlCardHandler: (bot: TelegramBot, msg: TelegramBot.Message) => Promise<void>;
+//# sourceMappingURL=settings.screen.d.ts.map

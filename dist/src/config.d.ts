@@ -1,0 +1,37 @@
+import { Commitment, Connection, PublicKey } from "@solana/web3.js";
+import 'dotenv/config';
+export declare const MONGODB_URL: string | undefined;
+export declare const TELEGRAM_BOT_API_TOKEN: string | undefined;
+export declare const ALERT_BOT_TOKEN_SECRET: string | undefined;
+export declare const REDIS_URI: string | undefined;
+export declare const MAINNET_RPC: string;
+export declare const RPC_WEBSOCKET_ENDPOINT: string;
+export declare const PRIVATE_RPC_ENDPOINT: string;
+export declare const COMMITMENT_LEVEL: Commitment;
+export declare const connection: Connection;
+export declare const private_connection: Connection;
+export declare const RESERVE_WALLET: PublicKey;
+export declare const BIRDEYE_API_URL = "https://public-api.birdeye.so";
+export declare const BIRDEYE_API_KEY: string;
+export declare const JITO_UUID: string;
+export declare const REQUEST_HEADER: {
+    accept: string;
+    'x-chain': string;
+    'X-API-KEY': string;
+};
+export declare const REFERRAL_ACCOUNT: string;
+export declare const MIN = 60;
+export declare const HOUR: number;
+export declare const DAY: number;
+export declare const WK: number;
+export declare const JUPITER_PROJECT: PublicKey;
+export declare const MAX_CHECK_JITO = 20;
+export declare const MAX_WALLET = 5;
+export declare const GrowTradeVersion = "| Coin Hunter Trading Bot";
+export declare const GROWSOL_API_ENDPOINT: string;
+export declare const PNL_IMG_GENERATOR_API: string;
+export declare const PNL_SHOW_THRESHOLD_USD = 5e-8;
+export declare const RAYDIUM_PASS_TIME: number;
+export declare const RAYDIUM_AMM_URL = "https://api.raydium.io/v2/main/pairs";
+export declare const RAYDIUM_CLMM_URL = "https://api.raydium.io/v2/ammV3/ammPools";
+//# sourceMappingURL=config.d.ts.map

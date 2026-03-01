@@ -1,0 +1,85 @@
+import { Commitment, Connection, PublicKey } from "@solana/web3.js";
+import 'dotenv/config';
+
+function requireEnv(name: string): string {
+  const v = process.env[name];
+  if (!v || !v.trim()) {
+    throw new Error(`Missing required env var: ${name}`);
+  }
+  return v.trim();
+}
+
+function publicKeyFromEnv(name: string): PublicKey | null {
+  const v = process.env[name];
+  if (!v || !v.trim()) {
+    console.warn(`Missing env var: ${name}`);
+    return null;
+  }
+  try {
+    return new PublicKey(v.trim());
+  } catch {
+    console.warn(`Invalid Solana public key for env var ${name}: ${v}`);
+    return null;
+  }
+}
+
+export const MONGODB_URL = process.env.MONGODB_URL;
+export const TELEGRAM_BOT_API_TOKEN = process.env.TELEGRAM_BOT_API_TOKEN;
+export const ALERT_BOT_TOKEN_SECRET = process.env.ALERT_BOT_API_TOKEN || process.env.ALERT_BOT_TOKEN;
+export const REDIS_URI = process.env.REDIS_URI;
+
+if (!TELEGRAM_BOT_API_TOKEN) {
+  console.warn("⚠️ TELEGRAM_BOT_API_TOKEN is not defined");
+}
+
+export const MAINNET_RPC = process.env.MAINNET_RPC || "https://api.mainnet-beta.solana.com";
+export const RPC_WEBSOCKET_ENDPOINT = process.env.RPC_WEBSOCKET_ENDPOINT || "ws://api.mainnet-beta.solana.com";
+export const PRIVATE_RPC_ENDPOINT = process.env.PRIVATE_RPC_ENDPOINT || "https://api.mainnet-beta.solana.com";
+
+export const COMMITMENT_LEVEL = 'finalized' as Commitment;
+export const connection = new Connection(MAINNET_RPC, {
+  commitment: COMMITMENT_LEVEL,
+  confirmTransactionInitialTimeout: 120000
+});
+export const private_connection = new Connection(PRIVATE_RPC_ENDPOINT, {
+  commitment: COMMITMENT_LEVEL,
+  confirmTransactionInitialTimeout: 120000
+});
+
+// IMPORTANT: Do not hardcode your reserve/fee wallet in source.
+// Configure it via environment variable RESERVE_WALLET
+export const RESERVE_WALLET = publicKeyFromEnv("RESERVE_WALLET") || PublicKey.default;
+export const BIRDEYE_API_URL = "https://public-api.birdeye.so";
+export const BIRDEYE_API_KEY = process.env.BIRD_EVEY_API || "";
+export const JITO_UUID = process.env.JITO_UUID || "";
+export const REQUEST_HEADER = {
+  'accept': 'application/json',
+  'x-chain': 'solana',
+  'X-API-KEY': BIRDEYE_API_KEY,
+};
+
+// Optional: used for partner/referral integrations (if enabled in your flow)
+// Configure via env var REFERRAL_ACCOUNT
+export const REFERRAL_ACCOUNT = process.env.REFERRAL_ACCOUNT?.trim() || "";
+
+export const MIN = 60;
+export const HOUR = 60 * MIN;
+export const DAY = 24 * HOUR;
+export const WK = 7 * DAY;
+
+export const JUPITER_PROJECT = new PublicKey(
+  "45ruCyfdRkWpRNGEqWzjCiXRHkZs8WXCLQ67Pnpye7Hp",
+);
+
+export const MAX_CHECK_JITO = 20
+
+export const MAX_WALLET = 5;
+export const GrowTradeVersion = '| Coin Hunter Trading Bot';
+
+export const GROWSOL_API_ENDPOINT = process.env.GROWSOL_API_ENDPOINT || "http://127.0.0.1:5001";
+export const PNL_IMG_GENERATOR_API = process.env.PNL_IMG_GENERATOR_API || "http://127.0.0.1:3001";
+
+export const PNL_SHOW_THRESHOLD_USD = 0.00000005;
+export const RAYDIUM_PASS_TIME = 5 * 60 * 60 * 1000; // 5 * 24  3days * 24h * 60mins * 60 seconds * 1000 millisecons
+export const RAYDIUM_AMM_URL = 'https://api.raydium.io/v2/main/pairs'
+export const RAYDIUM_CLMM_URL = 'https://api.raydium.io/v2/ammV3/ammPools'

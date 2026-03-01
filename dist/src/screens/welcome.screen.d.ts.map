@@ -1,0 +1,1 @@
+{"version":3,"file":"welcome.screen.d.ts","sourceRoot":"","sources":["../../../src/screens/welcome.screen.ts"],"names":[],"mappings":"AACA,OAAO,WAAW,MAAM,uBAAuB,CAAC;AAWhD,eAAO,MAAM,mBAAmB;;;KAe/B,CAAC;AAEF,eAAO,MAAM,oBAAoB,GAC/B,KAAK,WAAW,EAChB,KAAK,WAAW,CAAC,OAAO,kBAwBzB,CAAC;AA6DF,eAAO,MAAM,mBAAmB,GAC9B,KAAK,WAAW,EAChB,KAAK,WAAW,CAAC,OAAO,EACxB,YAAY,MAAM,kBA0DnB,CAAC"}
